@@ -68,6 +68,12 @@ def create_app(test_config: dict | None = None) -> Flask:
     from hfms.routes import main
     app.register_blueprint(main)
 
+    @app.cli.command("init-db")
+    def init_db() -> None:
+        """Create missing database tables for the initial test deployment."""
+        db.create_all()
+        click.echo("Database schema initialized.")
+
     @app.cli.command("create-admin")
     @click.option("--email", envvar="HFMS_ADMIN_EMAIL", prompt=True)
     @click.option("--name", envvar="HFMS_ADMIN_NAME", prompt=True)
