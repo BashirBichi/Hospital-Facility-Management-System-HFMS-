@@ -2,7 +2,7 @@
 {% block title %}Overview | HFMS{% endblock %}
 {% block content %}
 <div class="page-heading">
-  <div><div class="eyebrow">MONDAY, {{ today.strftime('%B %d, %Y')|upper }}</div><h1>Good morning, Admin <span>✦</span></h1><p>Here’s what’s happening across your hospital facilities today.</p></div>
+  <div><div class="eyebrow">{{ today.strftime('%A, %B %d, %Y')|upper }}</div><h1>Good morning, Admin <span>✦</span></h1><p>Here’s what’s happening across your hospital facilities today.</p></div>
   <button class="btn-primary-action" type="button">＋ Create request</button>
 </div>
 <div class="summary-grid">
