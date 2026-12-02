@@ -12,6 +12,15 @@
   <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
 </head>
 <body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack" role="status" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="{{ url_for('main.dashboard') }}">
@@ -20,10 +29,10 @@
       </a>
       <div class="nav-caption">WORKSPACE</div>
       <nav class="side-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="#"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link active" href="{{ url_for('main.dashboard') }}"><span class="nav-icon">▦</span> Overview</a>
         <a class="nav-link" href="#"><span class="nav-icon">⌂</span> Facilities</a>
         <a class="nav-link" href="#"><span class="nav-icon">▣</span> Assets</a>
-        <a class="nav-link" href="#"><span class="nav-icon">⌁</span> Maintenance <span class="nav-count">8</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">⌁</span> Maintenance</a>
         <a class="nav-link" href="#"><span class="nav-icon">▤</span> Inventory</a>
         <a class="nav-link" href="#"><span class="nav-icon">✳</span> Housekeeping</a>
         <a class="nav-link" href="#"><span class="nav-icon">ϟ</span> Utilities</a>
@@ -32,18 +41,26 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card"><span class="help-icon">?</span><strong>Need assistance?</strong><p>Get help with your facility workspace.</p><a href="#">Contact support ↗</a></div>
-        <div class="profile-row"><div class="avatar">HA</div><div><strong>Hospital Admin</strong><small>Administrator</small></div><span class="profile-more">•••</span></div>
+        <div class="profile-row">
+          <div class="avatar">{{ current_user.full_name[:1]|upper }}</div>
+          <div><strong>{{ current_user.full_name }}</strong><small>{{ current_user.roles|map(attribute='name')|join(', ') or 'Staff member' }}</small></div>
+          <form method="post" action="{{ url_for('main.logout') }}" class="ms-auto">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="profile-more border-0 bg-transparent" type="submit" aria-label="Sign out" title="Sign out">↪</button>
+          </form>
+        </div>
       </div>
     </aside>
     <main class="main-area">
       <header class="topbar">
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
         <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
-        <div class="top-actions"><span class="status-pill"><i></i> System operational</span><button class="icon-button" aria-label="Notifications">♧<b></b></button><div class="top-avatar">HA</div></div>
+        <div class="top-actions"><span class="status-pill"><i></i> System operational</span><div class="top-avatar">{{ current_user.full_name[:1]|upper }}</div></div>
       </header>
       <section class="page-content">{% block content %}{% endblock %}</section>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </body>
 </html>
