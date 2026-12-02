@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date, datetime, timezone
 from urllib.parse import urljoin, urlparse
 
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 from sqlalchemy import select
 
@@ -51,3 +51,9 @@ def logout():
 @login_required
 def dashboard():
     return render_template("dashboard.html", today=date.today())
+
+
+
+@main.get("/healthz")
+def healthcheck():
+    return jsonify(status="ok"), 200
