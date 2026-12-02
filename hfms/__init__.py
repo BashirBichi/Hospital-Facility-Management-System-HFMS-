@@ -41,6 +41,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
+    from hfms import models  # noqa: F401
     migrate.init_app(app, db)
     csrf.init_app(app)
 
