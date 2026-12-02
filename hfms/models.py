@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from enum import StrEnum
 
+from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from hfms import db
@@ -63,7 +64,7 @@ class Role(db.Model, TimestampMixin):
     users = db.relationship("User", secondary=user_roles, back_populates="roles")
 
 
-class User(db.Model, TimestampMixin):
+class User(UserMixin, db.Model, TimestampMixin):
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -74,6 +75,10 @@ class User(db.Model, TimestampMixin):
     last_login_at = db.Column(db.DateTime(timezone=True))
     roles = db.relationship("Role", secondary=user_roles, back_populates="users", lazy="selectin")
 
+    @property
+    def is_active(self) -> bool:
+        return self.status == UserStatus.ACTIVE.value
+
     def set_password(self, password: str) -> None:
         if len(password) < 12:
             raise ValueError("Password must contain at least 12 characters.")
@@ -81,10 +86,6 @@ class User(db.Model, TimestampMixin):
 
     def verify_password(self, password: str) -> bool:
         return check_password_hash(self.password_hash, password)
-
-    @property
-    def is_active(self) -> bool:
-        return self.status == UserStatus.ACTIVE.value
 
     def has_role(self, role_name: str) -> bool:
         return any(role.name == role_name for role in self.roles)
