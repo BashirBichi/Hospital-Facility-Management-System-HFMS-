@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Overview | HFMS{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">MONDAY, {{ today.strftime('%B %d, %Y')|upper }}</div><h1>Good morning, Admin <span>✦</span></h1><p>Here’s what’s happening across your hospital facilities today.</p></div>
+  <button class="btn-primary-action" type="button">＋ Create request</button>
+</div>
+<div class="summary-grid">
+  <article class="metric-card"><div class="metric-top"><span>Total assets</span><span class="metric-icon blue">▣</span></div><div class="metric-value">1,284</div><div class="metric-foot"><span class="trend positive">↗ 4.8%</span><span>vs last month</span></div><div class="sparkline blue-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Open work orders</span><span class="metric-icon orange">⌁</span></div><div class="metric-value">24</div><div class="metric-foot"><span class="trend warning">↑ 3 pending</span><span>needs attention</span></div><div class="sparkline orange-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Critical incidents</span><span class="metric-icon red">⚑</span></div><div class="metric-value">03</div><div class="metric-foot"><span class="trend danger">2 high priority</span><span>active incidents</span></div><div class="sparkline red-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Facility uptime</span><span class="metric-icon green">ϟ</span></div><div class="metric-value">98.6<span class="metric-unit">%</span></div><div class="metric-foot"><span class="trend positive">↗ 1.2%</span><span>this month</span></div><div class="sparkline green-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel work-panel">
+    <div class="panel-heading"><div><h2>Maintenance overview</h2><p>Work order status across all facilities</p></div><a href="#">View work orders ↗</a></div>
+    <div class="work-content"><div class="donut-wrap"><div class="donut"><div><strong>24</strong><small>Total orders</small></div></div></div><div class="legend-list"><div><i class="dot dot-blue"></i><span>In progress</span><strong>12</strong></div><div><i class="dot dot-green"></i><span>Completed</span><strong>08</strong></div><div><i class="dot dot-orange"></i><span>Pending</span><strong>03</strong></div><div><i class="dot dot-red"></i><span>Overdue</span><strong>01</strong></div></div></div>
+  </section>
+  <section class="panel activity-panel">
+    <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest updates from your team</p></div><a href="#">See all</a></div>
+    <div class="activity-list"><div class="activity-item"><span class="activity-symbol blue">✓</span><div><strong>Generator servicing completed</strong><p>Main building · By Ibrahim Musa</p><small>12 minutes ago</small></div></div><div class="activity-item"><span class="activity-symbol orange">⌁</span><div><strong>New maintenance request</strong><p>Ward B · Air conditioning fault</p><small>48 minutes ago</small></div></div><div class="activity-item"><span class="activity-symbol purple">▤</span><div><strong>Inventory stock updated</strong><p>Central store · Medical supplies</p><small>2 hours ago</small></div></div></div>
+  </section>
+</div>
+<section class="panel requests-panel">
+  <div class="panel-heading"><div><h2>Priority work orders</h2><p>Requests that require immediate attention</p></div><a href="#">All work orders ↗</a></div>
+  <div class="table-responsive"><table class="table align-middle"><thead><tr><th>REQUEST</th><th>LOCATION</th><th>ASSIGNED TO</th><th>PRIORITY</th><th>STATUS</th><th>UPDATED</th></tr></thead><tbody>
+  <tr><td><strong>HVAC-0241</strong><small>Air conditioning failure</small></td><td>Ward B · Floor 2</td><td><div class="assignee"><span>IM</span>Ibrahim Musa</div></td><td><span class="priority high">High</span></td><td><span class="state progress">In progress</span></td><td>10:42 AM</td></tr>
+  <tr><td><strong>ELEC-0238</strong><small>Lighting circuit fault</small></td><td>Emergency · Floor 1</td><td><div class="assignee"><span>YA</span>Yusuf Ali</div></td><td><span class="priority critical">Critical</span></td><td><span class="state pending">Pending</span></td><td>09:18 AM</td></tr>
+  <tr><td><strong>PLMB-0235</strong><small>Water leakage inspection</small></td><td>Block C · Ground</td><td><div class="assignee"><span>AB</span>Abdul Bello</div></td><td><span class="priority medium">Medium</span></td><td><span class="state progress">In progress</span></td><td>Yesterday</td></tr>
+  </tbody></table></div>
+</section>
+<div class="footer-note">HFMS <span>·</span> Hospital Facility Management System <span>·</span> Operational workspace</div>
+{% endblock %}
